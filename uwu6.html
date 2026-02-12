@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Veux‑tu être ma Valentine ? 💘</title>
+
+<!-- POLICE D'ÉCRITURE -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #ffeef4;
+        text-align: center;
+        padding-top: 80px;
+        overflow: hidden;
+        margin: 0;
+    }
+
+    h1 {
+        color: #d46a8c;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+
+    .subtitle {
+        color: #b35a7a;
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+
+    /* --- CARTE --- */
+    .card {
+        background: #fff;
+        display: inline-block;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        min-width: 320px;
+        position: relative;
+        overflow: visible;
+    }
+
+    /* --- ZONE FIXE DES BOUTONS --- */
+    #buttonZone {
+        position: relative;
+        width: 260px;
+        height: 120px;
+        margin: auto;
+    }
+
+    #yesBtn, #noBtn {
+        position: absolute;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: 0.25s ease;
+        font-weight: 600;
+    }
+
+    #yesBtn {
+        background-color: #b6f2c8;
+        color: #2d6a4f;
+        opacity: 0.6;
+        pointer-events: none;
+        left: 20px;
+        top: 20px;
+        z-index: 5;
+        transform-origin: center;
+    }
+
+    #noBtn {
+        background-color: #ffb3b3;
+        color: #8b0000;
+        font-weight: 600;
+        right: 20px;
+        bottom: 20px;
+        z-index: 10;
+    }
+
+    /* --- ZONE DES PHRASES --- */
+    .infoZone {
+        margin-top: 25px;
+        min-height: 60px;
+    }
+
+    .noHint {
+        font-size: 1rem;
+        color: #a0445b;
+        margin-bottom: 5px;
+        font-weight: 400;
+    }
+
+    .noCounter {
+        font-size: 0.9rem;
+        color: #c06a82;
+        font-weight: 300;
+    }
+
+    /* --- PHRASE LATÉRALE --- */
+    .sideHint {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 240px;
+        background: #ffe3ee;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        font-size: 1rem;
+        color: #a0445b;
+        animation: slideIn 0.4s ease forwards;
+        z-index: 50;
+        font-weight: 400;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translate(40px, -50%); }
+        to { opacity: 1; transform: translate(0, -50%); }
+    }
+
+    /* --- CŒURS QUI TOMBENT --- */
+    .falling-heart {
+        position: fixed;
+        top: -50px;
+        color: #ff6fa8;
+        font-size: 20px;
+        animation: fall 5s linear infinite;
+        opacity: 0.8;
+        pointer-events: none;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(0) rotate(0deg); }
+        100% { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    /* --- MODE OUI --- */
+    body.yes-mode {
+        animation: bgPulse 4s infinite alternate;
+        background: radial-gradient(circle at top, #ffd6e8, #ff9ac2, #ff6fa8);
+    }
+
+    @keyframes bgPulse {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 100% 100%; }
+    }
+
+    /* --- ÉCRAN FINAL --- */
+    #finalScreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .bigHeart {
+        font-size: 6rem;
+        animation: heartbeat 1.2s infinite;
+    }
+
+    @keyframes heartbeat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1); }
+    }
+
+    .finalText {
+        color: #c74375;
+        font-size: 2.4rem;
+        margin-top: 20px;
+        opacity: 0;
+        animation: fadeInText 2s forwards;
+        font-weight: 600;
+    }
+
+    @keyframes fadeInText {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .secretText {
+        color: #b03060;
+        font-size: 1.6rem;
+        margin-top: 15px;
+        opacity: 0;
+        animation: fadeInSecret 1.5s forwards;
+        font-weight: 400;
+    }
+
+    @keyframes fadeInSecret {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .counterText {
+        color: #7b1b4a;
+        font-size: 1.3rem;
+        margin-top: 10px;
+        font-weight: 400;
+    }
+
+    .dancingGif {
+        width: 160px;
+        margin-top: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+</style>
+</head>
+<body>
+
+<h1>Veux‑tu être ma Valentine ? 💖</h1>
+<p class="subtitle">Réponds honnêtement, ton choix est crucial 😏</p>
+
+<div class="card">
+    <div id="buttonZone">
+        <button id="yesBtn">Oui 💚</button>
+        <button id="noBtn">Non ❤️</button>
+    </div>
+</div>
+
+<div class="infoZone">
+    <p class="noHint" id="noHint"></p>
+    <p class="noCounter" id="noCounter"></p>
+</div>
+
+<audio id="clickSound">
+    <source src="https://www.myinstants.com/media/sounds/pop-cat.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const clickSound = document.getElementById("clickSound");
+    const noHint = document.getElementById("noHint");
+    const noCounter = document.getElementById("noCounter");
+
+    const noTexts = [
+        "Non","T'es sûr wallah ?","Zebi tu m'fais d'la peine :(","Allez réfléchie bien !",
+        "Tié pas un tigre toi !","Azi ma mignonne !","J'te payes des tapas !",
+        "Un nouveau kit carosserie pour ta Fiat 500?","J'te montrerai pas mon burrito promis",
+        "Allez dernière chance !","On va chanter toute la nuit !",
+        "Entre \"amis\" ça se fait de ouf t'abuses !","J'te ramènerai des belles tulipes fraîches !",
+        "Bon je crois que j'peux aller me faire foutre !"
+    ];
+
+    const noHintsTexts = [
+        "Tu crois vraiment que tu vas t'en sortir comme ça ?",
+        "Je prends ça très personnellement tu sais.",
+        "Ton cœur sait déjà la bonne réponse.",
+        "Plus tu cliques, plus je m'accroche.",
+        "Tu joues avec le feu là.",
+        "Je vais le dire à tout le monde hein.",
+        "Tu vas finir par céder, je le sais.",
+        "Même ta Fiat 500 veut que tu dises oui.",
+        "Tu peux cliquer encore, j’ai toute la nuit.",
+        "Tu fais exprès là, avoue.",
+        "Le bouton Oui commence à être jaloux.",
+        "Tu vas pas me briser le cœur quand même.",
+        "Je prépare déjà le discours si tu dis oui.",
+        "Ok, là tu abuses vraiment."
+    ];
+
+    /* EMOJIS POUR CHAQUE PHRASE */
+    const emojis = [
+        "😼","😿","💔","😏","🐱","🌸","💘",
+        "😳","😤","😭","🤨","😅","😬","😡"
+    ];
+
+    let noIndex = 0;
+    let yesSize = 1;
+    let noFont = 1.4;
+    let firstClick = true;
+    let noClickCount = 0;
+
+    function spawnHearts() {
+        setInterval(() => {
+            const heart = document.createElement("div");
+            heart.classList.add("falling-heart");
+            heart.textContent = "💖";
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = (15 + Math.random() * 20) + "px";
+            heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }, 300);
+    }
+    spawnHearts();
+
+    noBtn.addEventListener("click", () => {
+        clickSound.play();
+        noClickCount++;
+
+        if (firstClick) {
+            yesBtn.style.pointerEvents = "auto";
+            yesBtn.style.opacity = "1";
+            firstClick = false;
+        }
+
+        if (noIndex < noTexts.length - 1) {
+            noBtn.textContent = noTexts[noIndex + 1];
+            noIndex++;
+        } else {
+            noBtn.style.display = "none";
+        }
+
+        if (noFont > 0.9) {
+            noFont -= 0.06;
+            noBtn.style.fontSize = noFont + "rem";
+        }
+
+        yesSize += (noIndex >= noTexts.length - 3) ? 0.7 : 0.35;
+        yesBtn.style.transform = "scale(" + yesSize + ")";
+
+        const hintText = emojis[noIndex] + " " + noHintsTexts[Math.min(noIndex, noHintsTexts.length - 1)];
+
+        if (noIndex >= noHintsTexts.length - 3) {
+            noHint.classList.add("sideHint");
+            noHint.textContent = hintText;
+        } else {
+            noHint.classList.remove("sideHint");
+            noHint.textContent = hintText;
+        }
+
+        noCounter.textContent = "Nombre de tentatives de Non : " + noClickCount;
+    });
+
+    yesBtn.addEventListener("click", () => {
+        clickSound.play();
+
+        document.body.classList.add("yes-mode");
+
+        const final = document.createElement("div");
+        final.id = "finalScreen";
+
+        const heart = document.createElement("div");
+        heart.className = "bigHeart";
+        heart.textContent = "💖";
+
+        const text = document.createElement("h1");
+        text.className = "finalText";
+        text.textContent = "Je savais que tu dirais oui Choupéta wallah 💕";
+
+        const counter = document.createElement("p");
+        counter.className = "counterText";
+        counter.textContent = "Tu as essayé de me dire non " + noClickCount + " fois, mais tu as quand même dit oui 😏";
+
+        const gif = document.createElement("img");
+        gif.className = "dancingGif";
+        gif.src = "https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif";
+
+        final.appendChild(heart);
+        final.appendChild(text);
+        final.appendChild(counter);
+        final.appendChild(gif);
+
+        document.body.innerHTML = "";
+        document.body.appendChild(final);
+
+        setTimeout(() => {
+            const secret = document.createElement("p");
+            secret.className = "secretText";
+            secret.textContent = "Tu es la plus belle surprise de ma vie";
+            final.appendChild(secret);
+        }, 3000);
+    });
+</script>
+
+</body>
+</html>
